@@ -1,15 +1,17 @@
-# TripwireDuper (26.3, Fabric, JDK 25)
+# LumenTripwireDuper (26.3, Fabric, JDK 25)
 
-![TripwireDuper](docs/thumbnail.png)
+![LumenTripwireDuper](docs/thumbnail.png)
 
 **Report issues to:** https://github.com/lumenmcsmp/TripwireDuper/issues
 
+Renamed from TripwireDuper (1.3.0). Mod id is now `lumentripwireduper`; the command is `/lumentripwireduper reload` (`/tripwireduper reload` still works as an alias). The old `config/tripwireduper.json` is copied once to the new name on first start and left in place.
+
 Clean reimplementation of TripWireDuper 1.0.3 (CC0) with a configurable output.
 
-Build: `./gradlew build` -> `build/libs/tripwireduper-<version>.jar`
+Build: `./gradlew build` -> `build/libs/lumentripwireduper-<version>.jar`
 
-## Config: `config/tripwireduper.json`
-Created on first launch. Apply edits with `/tripwireduper reload` (op level 2).
+## Config: `config/lumentripwireduper.json`
+Created on first launch. Apply edits with `/lumentripwireduper reload` (op level 2).
 
 - `outputs`: list of `{ item, minCount, maxCount, chance }`. Each entry is rolled separately per trigger;
   counts above the item's max stack size are split into several item entities.

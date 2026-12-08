@@ -1,4 +1,4 @@
-package com.tripwireduper.config;
+package dev.lumenmc.tripwireduper.config;
 
 import java.util.ArrayList;
 import java.util.List;

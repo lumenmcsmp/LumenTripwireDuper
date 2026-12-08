@@ -1,8 +1,8 @@
-package com.tripwireduper.mixin;
+package dev.lumenmc.tripwireduper.mixin;
 
-import com.tripwireduper.Tripwireduper;
-import com.tripwireduper.config.ConfigManager;
-import com.tripwireduper.logic.TripwireStructureValidator;
+import dev.lumenmc.tripwireduper.LumenTripwireDuper;
+import dev.lumenmc.tripwireduper.config.ConfigManager;
+import dev.lumenmc.tripwireduper.logic.TripwireStructureValidator;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.world.level.Level;
@@ -21,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public class TripwireHookMixin {
 	/** Lets a hook in a duper structure survive without a sturdy support block. */
 	@Inject(method = "canSurvive", at = @At("HEAD"), cancellable = true)
-	private void tripwireduper$canSurvive(BlockState state, LevelReader level, BlockPos pos,
+	private void lumentripwireduper$canSurvive(BlockState state, LevelReader level, BlockPos pos,
 			CallbackInfoReturnable<Boolean> cir) {
 		if (!(level instanceof Level realLevel) || !ConfigManager.get().config().enabled) {
 			return;
@@ -35,7 +35,7 @@ public class TripwireHookMixin {
 	}
 
 	@Inject(method = "calculateState", at = @At("RETURN"))
-	private static void tripwireduper$afterCalculateState(Level level, BlockPos pos, BlockState hookState,
+	private static void lumentripwireduper$afterCalculateState(Level level, BlockPos pos, BlockState hookState,
 			boolean beingRemoved, boolean flag, int i, BlockState blockState, CallbackInfo ci) {
 		if (level.isClientSide()) {
 			return;
@@ -44,7 +44,7 @@ public class TripwireHookMixin {
 		if (!current.is(Blocks.TRIPWIRE_HOOK)) {
 			return;
 		}
-		Tripwireduper.ENGINE.onHookUpdate(level, pos,
+		LumenTripwireDuper.ENGINE.onHookUpdate(level, pos,
 			current.getValue(BlockStateProperties.HORIZONTAL_FACING),
 			current.getValue(BlockStateProperties.POWERED));
 	}

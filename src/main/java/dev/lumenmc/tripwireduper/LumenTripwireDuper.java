@@ -1,9 +1,9 @@
-package com.tripwireduper;
+package dev.lumenmc.tripwireduper;
 
 import com.mojang.brigadier.Command;
-import com.tripwireduper.config.ConfigManager;
-import com.tripwireduper.logic.DuplicationEngine;
-import com.tripwireduper.logic.TripwireStateTracker;
+import dev.lumenmc.tripwireduper.config.ConfigManager;
+import dev.lumenmc.tripwireduper.logic.DuplicationEngine;
+import dev.lumenmc.tripwireduper.logic.TripwireStateTracker;
 import java.util.List;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
@@ -14,8 +14,8 @@ import net.minecraft.network.chat.Component;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-public class Tripwireduper implements ModInitializer {
-	public static final String MOD_ID = "tripwireduper";
+public class LumenTripwireDuper implements ModInitializer {
+	public static final String MOD_ID = "lumentripwireduper";
 	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 	public static final TripwireStateTracker TRACKER = new TripwireStateTracker();
 	public static final DuplicationEngine ENGINE = new DuplicationEngine();
@@ -33,17 +33,22 @@ public class Tripwireduper implements ModInitializer {
 		});
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> TRACKER.clear());
 
-		CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) ->
-			dispatcher.register(Commands.literal("tripwireduper")
+		CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> {
+			var root = dispatcher.register(Commands.literal("lumentripwireduper")
 				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 				.then(Commands.literal("reload").executes(ctx -> {
 					List<String> problems = ConfigManager.load();
 					ConfigManager.logProblems(problems);
-					ctx.getSource().sendSuccess(() -> Component.literal("TripwireDuper config reloaded"
+					ctx.getSource().sendSuccess(() -> Component.literal("LumenTripwireDuper config reloaded"
 						+ (problems.isEmpty() ? "" : " with " + problems.size() + " warning(s), see log")), true);
 					return Command.SINGLE_SUCCESS;
-				}))));
+				})));
+			// Pre-rename command name, kept as an alias.
+			dispatcher.register(Commands.literal("tripwireduper")
+				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.redirect(root));
+		});
 
-		LOGGER.info("TripwireDuper initialised (config: {})", ConfigManager.path());
+		LOGGER.info("LumenTripwireDuper initialised (config: {})", ConfigManager.path());
 	}
 }

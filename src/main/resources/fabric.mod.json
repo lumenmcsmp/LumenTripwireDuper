@@ -1,9 +1,9 @@
 {
 	"schemaVersion": 1,
-	"id": "tripwireduper",
+	"id": "lumentripwireduper",
 	"version": "${version}",
-	"name": "TripwireDuper",
-	"description": "Tripwire hook duper with a configurable output. Edit config/tripwireduper.json and run /tripwireduper reload.\n\nReport issues to: https://github.com/lumenmcsmp/TripwireDuper/issues",
+	"name": "LumenTripwireDuper",
+	"description": "Tripwire hook duper with a configurable output. Edit config/lumentripwireduper.json and run /lumentripwireduper reload.\n\nReport issues to: https://github.com/lumenmcsmp/TripwireDuper/issues",
 	"authors": [
 		"LumenMC"
 	],
@@ -13,15 +13,15 @@
 		"issues": "https://github.com/lumenmcsmp/TripwireDuper/issues"
 	},
 	"license": "CC0-1.0",
-	"icon": "assets/tripwireduper/icon.png",
+	"icon": "assets/lumentripwireduper/icon.png",
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.tripwireduper.Tripwireduper"
+			"dev.lumenmc.tripwireduper.LumenTripwireDuper"
 		]
 	},
 	"mixins": [
-		"tripwireduper.mixins.json"
+		"lumentripwireduper.mixins.json"
 	],
 	"depends": {
 		"fabricloader": ">=0.19.5",

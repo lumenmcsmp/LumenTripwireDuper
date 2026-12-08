@@ -1,8 +1,8 @@
-package com.tripwireduper.config;
+package dev.lumenmc.tripwireduper.config;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
-import com.tripwireduper.Tripwireduper;
+import dev.lumenmc.tripwireduper.LumenTripwireDuper;
 import java.io.IOException;
 import java.io.Reader;
 import java.io.Writer;
@@ -16,7 +16,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 
-/** Loads config/tripwireduper.json and resolves item ids once, so triggers do no parsing. */
+/** Loads config/lumentripwireduper.json and resolves item ids once, so triggers do no parsing. */
 public final class ConfigManager {
 	private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
 
@@ -35,7 +35,9 @@ public final class ConfigManager {
 	}
 
 	public static Path path() {
-		return FabricLoader.getInstance().getConfigDir().resolve("tripwireduper.json");
+		Path dir = FabricLoader.getInstance().getConfigDir();
+		LegacyConfig.migrate(dir);
+		return dir.resolve(LegacyConfig.FILE_NAME);
 	}
 
 	/** (Re)loads the file, writing the defaults if it is missing. Returns warnings for the caller to show. */
@@ -103,7 +105,7 @@ public final class ConfigManager {
 
 	public static void logProblems(List<String> problems) {
 		for (String p : problems) {
-			Tripwireduper.LOGGER.warn("[config] {}", p);
+			LumenTripwireDuper.LOGGER.warn("[config] {}", p);
 		}
 	}
 }

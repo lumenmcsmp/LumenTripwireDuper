@@ -1,4 +1,4 @@
-package com.tripwireduper.logic;
+package dev.lumenmc.tripwireduper.logic;
 
 import it.unimi.dsi.fastutil.longs.Long2LongMap;
 import it.unimi.dsi.fastutil.longs.Long2LongOpenHashMap;

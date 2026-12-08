@@ -1,6 +1,6 @@
-package com.tripwireduper.mixin;
+package dev.lumenmc.tripwireduper.mixin;
 
-import com.tripwireduper.Tripwireduper;
+import dev.lumenmc.tripwireduper.LumenTripwireDuper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
@@ -16,10 +16,10 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 @Mixin(TripWireBlock.class)
 public class TripwireBlockMixin {
 	@Inject(method = "entityInside", at = @At("HEAD"))
-	private void tripwireduper$minecartInside(BlockState state, Level level, BlockPos pos, Entity entity,
+	private void lumentripwireduper$minecartInside(BlockState state, Level level, BlockPos pos, Entity entity,
 			InsideBlockEffectApplier effectApplier, boolean bl, CallbackInfo ci) {
 		if (entity instanceof AbstractMinecart && !level.isClientSide()) {
-			Tripwireduper.ENGINE.onMinecartInTripwire(level, pos);
+			LumenTripwireDuper.ENGINE.onMinecartInTripwire(level, pos);
 		}
 	}
 }

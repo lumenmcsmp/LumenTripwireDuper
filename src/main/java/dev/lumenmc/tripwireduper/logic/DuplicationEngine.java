@@ -1,8 +1,8 @@
-package com.tripwireduper.logic;
+package dev.lumenmc.tripwireduper.logic;
 
-import com.tripwireduper.Tripwireduper;
-import com.tripwireduper.config.ConfigManager;
-import com.tripwireduper.config.DuperConfig;
+import dev.lumenmc.tripwireduper.LumenTripwireDuper;
+import dev.lumenmc.tripwireduper.config.ConfigManager;
+import dev.lumenmc.tripwireduper.config.DuperConfig;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -21,7 +21,7 @@ public final class DuplicationEngine {
 		if (!cfg.enabled) {
 			return;
 		}
-		TripwireStateTracker tracker = Tripwireduper.TRACKER;
+		TripwireStateTracker tracker = LumenTripwireDuper.TRACKER;
 		TripwireStructureValidator.Structure structure =
 			TripwireStructureValidator.pair(level, pos, facing, cfg.maxTripwireLength);
 		if (structure == null) {
@@ -108,7 +108,7 @@ public final class DuplicationEngine {
 			return;
 		}
 		long now = level.getGameTime();
-		TripwireStateTracker tracker = Tripwireduper.TRACKER;
+		TripwireStateTracker tracker = LumenTripwireDuper.TRACKER;
 		for (Direction.Axis axis : new Direction.Axis[] {Direction.Axis.X, Direction.Axis.Z}) {
 			TripwireStructureValidator.Structure s =
 				TripwireStructureValidator.pairFromString(level, stringPos, axis, cfg.maxTripwireLength);

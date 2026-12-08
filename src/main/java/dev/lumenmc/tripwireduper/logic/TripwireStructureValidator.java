@@ -1,4 +1,4 @@
-package com.tripwireduper.logic;
+package dev.lumenmc.tripwireduper.logic;
 
 import java.util.List;
 import net.minecraft.core.BlockPos;
