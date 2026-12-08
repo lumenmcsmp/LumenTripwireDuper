@@ -37,8 +37,14 @@ public class LumenTripwireDuper implements ModInitializer {
 			var root = dispatcher.register(Commands.literal("lumentripwireduper")
 				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 				.then(Commands.literal("reload").executes(ctx -> {
+					ConfigManager.Snapshot previous = ConfigManager.get();
 					List<String> problems = ConfigManager.load();
 					ConfigManager.logProblems(problems);
+					if (ConfigManager.get() == previous) {
+						ctx.getSource().sendFailure(Component.literal(
+							"LumenTripwireDuper: could not read the config (see log), keeping the previous settings"));
+						return 0;
+					}
 					ctx.getSource().sendSuccess(() -> Component.literal("LumenTripwireDuper config reloaded"
 						+ (problems.isEmpty() ? "" : " with " + problems.size() + " warning(s), see log")), true);
 					return Command.SINGLE_SUCCESS;

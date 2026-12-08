@@ -6,10 +6,12 @@ import dev.lumenmc.tripwireduper.config.DuperConfig;
 import java.util.List;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.gamerules.GameRules;
 
 public final class DuplicationEngine {
 	/**
@@ -68,6 +70,10 @@ public final class DuplicationEngine {
 
 	/** Spawns the configured output at the hook. Public so a future command/test can reuse it. */
 	public void spawnOutput(Level level, BlockPos hookPos, Direction facing, ConfigManager.Snapshot snap) {
+		// The output behaves like a block drop, so the block_drops game rule turns it off.
+		if (level instanceof ServerLevel server && !server.getGameRules().get(GameRules.BLOCK_DROPS)) {
+			return;
+		}
 		DuperConfig cfg = snap.config();
 		List<ConfigManager.ResolvedOutput> outputs = snap.outputs();
 		RandomSource random = level.getRandom();

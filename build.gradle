@@ -48,3 +48,43 @@ dependencies {
 }
 
 tasks.test { useJUnitPlatform() }
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "lumentripwireduper-gametest"
+		enableGameTests = false
+		enableClientGameTests = false
+		eula = true
+		clearRunDirectory = true
+	}
+}
+
+loom {
+	runs {
+		serverTest {
+			server()
+			name = "Server test"
+			runDir = "build/servertest-run"
+			source(sourceSets.gametest)
+			property("lumentripwireduper.servertest", "true")
+			ideConfigGenerated(false)
+		}
+	}
+}
+
+// Headless dedicated-server test: real tick loop, exits non-zero on failure.
+tasks.register("prepareServerTest") {
+	def dir = layout.buildDirectory.dir("servertest-run")
+	doFirst {
+		def d = dir.get().asFile
+		d.mkdirs()
+		new File(d, "eula.txt").text = "eula=true\n"
+		new File(d, "server.properties").text =
+			"server-port=25857\nonline-mode=false\nlevel-type=minecraft\\:flat\nspawn-protection=0\nview-distance=4\n" +
+			"simulation-distance=4\ngenerate-structures=false\nlevel-name=world\nmax-tick-time=-1\n"
+		new File(d, "world").deleteDir()
+		new File(d, "config").deleteDir()
+	}
+}
+tasks.matching { it.name == "runServerTest" }.configureEach { dependsOn("prepareServerTest") }

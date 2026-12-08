@@ -43,6 +43,9 @@ public final class DuperConfig {
 	/** How often (ticks) stale tracker entries are purged. */
 	public int cleanupIntervalTicks = 200;
 
+	/** Largest count one output entry can ask for (1024 entities of 99). */
+	public static final int MAX_COUNT = 1024 * 99;
+
 	public static final class Output {
 		/** Item id, e.g. "minecraft:diamond". */
 		public String item = "minecraft:tripwire_hook";
@@ -59,8 +62,9 @@ public final class DuperConfig {
 		}
 		outputs.removeIf(o -> o == null || o.item == null);
 		for (Output o : outputs) {
-			o.minCount = Math.max(0, o.minCount);
-			o.maxCount = Math.max(o.minCount, o.maxCount);
+			// Upper bound keeps maxCount - minCount + 1 from overflowing when a count is rolled.
+			o.minCount = Math.clamp(o.minCount, 0, MAX_COUNT);
+			o.maxCount = Math.clamp(o.maxCount, o.minCount, MAX_COUNT);
 			o.chance = Double.isNaN(o.chance) ? 1.0 : Math.clamp(o.chance, 0.0, 1.0);
 		}
 		cooldownTicks = Math.max(0, cooldownTicks);

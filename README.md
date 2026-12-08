@@ -20,3 +20,8 @@ Created on first launch. Apply edits with `/lumentripwireduper reload` (op level
 - `maxTripwireLength`, `maxEntitiesPerTrigger`, `cleanupIntervalTicks`
 - `spawnForwardOffset`, `spawnYOffset`, `spawnSpeed`, `spawnUpwardSpeed`
 - `enabled`: master switch
+
+Server-side only: players don't need to install it. No output while the `block_drops` game rule is off.
+The output is always a new, plain item of the configured type: nothing is copied from existing stacks.
+
+Tests: `./gradlew test` and `./gradlew runServerTest` (headless dedicated server on port 25857).

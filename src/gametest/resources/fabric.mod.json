@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "lumentripwireduper-gametest",
+  "version": "1.0.0",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.lumenmc.tripwireduper.gametest.ServerTest"]
+  },
+  "depends": {"lumentripwireduper": "*"}
+}
