@@ -2,7 +2,7 @@
 
 ![LumenTripwireDuper](docs/thumbnail.png)
 
-**Report issues to:** https://github.com/lumenmcsmp/TripwireDuper/issues
+**Report issues to:** https://github.com/lumenmcsmp/LumenTripwireDuper/issues
 
 Renamed from TripwireDuper (1.3.0). Mod id is now `lumentripwireduper`; the command is `/lumentripwireduper reload` (`/tripwireduper reload` still works as an alias). The old `config/tripwireduper.json` is copied once to the new name on first start and left in place.
 

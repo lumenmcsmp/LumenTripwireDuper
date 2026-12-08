@@ -3,14 +3,14 @@
 	"id": "lumentripwireduper",
 	"version": "${version}",
 	"name": "LumenTripwireDuper",
-	"description": "Tripwire hook duper with a configurable output. Edit config/lumentripwireduper.json and run /lumentripwireduper reload.\n\nReport issues to: https://github.com/lumenmcsmp/TripwireDuper/issues",
+	"description": "Tripwire hook duper with a configurable output. Edit config/lumentripwireduper.json and run /lumentripwireduper reload.\n\nReport issues to: https://github.com/lumenmcsmp/LumenTripwireDuper/issues",
 	"authors": [
 		"LumenMC"
 	],
 	"contact": {
-		"homepage": "https://github.com/lumenmcsmp/TripwireDuper",
-		"sources": "https://github.com/lumenmcsmp/TripwireDuper",
-		"issues": "https://github.com/lumenmcsmp/TripwireDuper/issues"
+		"homepage": "https://github.com/lumenmcsmp/LumenTripwireDuper",
+		"sources": "https://github.com/lumenmcsmp/LumenTripwireDuper",
+		"issues": "https://github.com/lumenmcsmp/LumenTripwireDuper/issues"
 	},
 	"license": "CC0-1.0",
 	"icon": "assets/lumentripwireduper/icon.png",
