@@ -2,7 +2,7 @@
 
 ![TripwireDuper](docs/thumbnail.png)
 
-**Report issues to:** https://github.com/LeivurGargiulo/TripwireDuper/issues
+**Report issues to:** https://github.com/lumenmcsmp/TripwireDuper/issues
 
 Clean reimplementation of TripWireDuper 1.0.3 (CC0) with a configurable output.
 
