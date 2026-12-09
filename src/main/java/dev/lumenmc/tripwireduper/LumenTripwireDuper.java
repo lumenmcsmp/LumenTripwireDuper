@@ -10,7 +10,6 @@ import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.commands.Commands;
-import net.minecraft.network.chat.Component;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -41,12 +40,10 @@ public class LumenTripwireDuper implements ModInitializer {
 					List<String> problems = ConfigManager.load();
 					ConfigManager.logProblems(problems);
 					if (ConfigManager.get() == previous) {
-						ctx.getSource().sendFailure(Component.literal(
-							"LumenTripwireDuper: could not read the config (see log), keeping the previous settings"));
+						ctx.getSource().sendFailure(Lang.msg(ctx.getSource(), "lumentripwireduper.reload.failed"));
 						return 0;
 					}
-					ctx.getSource().sendSuccess(() -> Component.literal("LumenTripwireDuper config reloaded"
-						+ (problems.isEmpty() ? "" : " with " + problems.size() + " warning(s), see log")), true);
+					ctx.getSource().sendSuccess(() -> Lang.msg(ctx.getSource(), problems.isEmpty() ? "lumentripwireduper.reload.ok" : "lumentripwireduper.reload.warnings", problems.size()), true);
 					return Command.SINGLE_SUCCESS;
 				})));
 			// Pre-rename command name, kept as an alias.

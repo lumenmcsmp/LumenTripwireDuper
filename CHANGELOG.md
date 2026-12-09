@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.2
+- Command messages in Spanish for es_* clients (resolved on the server) and es_ar mod description.
+
 ## 1.3.1
 - Fixed: a huge `maxCount` in the config crashed the server on the next trigger.
 - Fixed: the duper kept producing items with the `block_drops` game rule off.

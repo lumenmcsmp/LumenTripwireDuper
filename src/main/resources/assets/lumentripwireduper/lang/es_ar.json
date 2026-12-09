@@ -1,0 +1,7 @@
+{
+  "modmenu.nameTranslation.lumentripwireduper": "Lumen Tripwire Duper",
+  "modmenu.descriptionTranslation.lumentripwireduper": "Duplicador con gancho de cuerda trampa, de resultado configurable. Editá config/lumentripwireduper.json y corré /lumentripwireduper reload.",
+  "lumentripwireduper.reload.failed": "LumenTripwireDuper: no se pudo leer la configuración (mirá el log), quedan los ajustes anteriores",
+  "lumentripwireduper.reload.ok": "Configuración de LumenTripwireDuper recargada",
+  "lumentripwireduper.reload.warnings": "Configuración de LumenTripwireDuper recargada con %1$s advertencia(s), mirá el log"
+}
