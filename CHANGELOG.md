@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.6.0
 - Chest sink only uses chests, barrels and hoppers (no furnaces, dispensers, etc.).
 
 ## 1.5.0
