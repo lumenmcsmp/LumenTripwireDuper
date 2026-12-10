@@ -6,7 +6,10 @@ import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.Level;
 
@@ -24,6 +27,17 @@ public final class TripwireStateTracker {
 		public boolean lastPowered;
 		public long lastDuplicationTick = Long.MIN_VALUE;
 		public long minecartTick = Long.MIN_VALUE;
+		/** The hooks, so tick mode and the overlap check know where the farm is (null until it is registered). */
+		public BlockPos a;
+		public BlockPos b;
+		public Direction facing;
+		public long validatedTick = Long.MIN_VALUE;
+		public long messageTick = Long.MIN_VALUE;
+
+		/** Whether it produced recently enough to count against the active-farm limits. */
+		public boolean active(long now, int windowTicks) {
+			return lastDuplicationTick != Long.MIN_VALUE && now - lastDuplicationTick <= windowTicks;
+		}
 	}
 
 	private static final class LevelState {
@@ -48,6 +62,42 @@ public final class TripwireStateTracker {
 
 	public Structure getOrCreate(Level level, long key) {
 		return level(level).structures.computeIfAbsent(key, k -> new Structure());
+	}
+
+	/** Remembers where the structure is. Safe to call on every update. */
+	public void register(Structure st, TripwireStructureValidator.Structure shape) {
+		st.a = shape.a();
+		st.b = shape.b();
+		st.facing = shape.facing();
+	}
+
+	/** Every registered structure of the dimension (a copy: callers may reset entries while looping). */
+	public List<Structure> registered(Level level) {
+		LevelState s = levels.get(level.dimension());
+		List<Structure> out = new ArrayList<>();
+		if (s != null) for (Structure st : s.structures.values()) if (st.a != null) out.add(st);
+		return out;
+	}
+
+	/** Active farms (see {@link Structure#active}) in this dimension. */
+	public int activeCount(Level level, long now, int windowTicks) {
+		LevelState s = levels.get(level.dimension());
+		int n = 0;
+		if (s != null) for (Structure st : s.structures.values()) if (st.active(now, windowTicks)) n++;
+		return n;
+	}
+
+	/** Active farms in every dimension. */
+	public int activeCountAll(long now, int windowTicks) {
+		int n = 0;
+		for (LevelState s : levels.values()) for (Structure st : s.structures.values()) if (st.active(now, windowTicks)) n++;
+		return n;
+	}
+
+	/** Resets by structure object (tick mode walks the registered list, not keys). */
+	public void resetStructure(Level level, Structure target) {
+		LevelState s = levels.get(level.dimension());
+		if (s != null) s.structures.values().removeIf(x -> x == target);
 	}
 
 	public void reset(Level level, long key) {

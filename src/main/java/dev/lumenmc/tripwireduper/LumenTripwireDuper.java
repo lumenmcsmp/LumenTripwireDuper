@@ -23,6 +23,7 @@ public class LumenTripwireDuper implements ModInitializer {
 	public void onInitialize() {
 		ConfigManager.logProblems(ConfigManager.load());
 
+		ServerTickEvents.END_LEVEL_TICK.register(ENGINE::tickLevel);
 		ServerTickEvents.END_LEVEL_TICK.register(level -> {
 			int interval = ConfigManager.get().config().cleanupIntervalTicks;
 			if (level.getGameTime() % interval == 0) {

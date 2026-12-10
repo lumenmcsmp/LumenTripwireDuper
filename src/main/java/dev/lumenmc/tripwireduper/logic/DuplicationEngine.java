@@ -46,10 +46,11 @@ public final class DuplicationEngine {
 			}
 			tracker.arm(st);
 		}
+		tracker.register(st, structure); // tick mode and the overlap check need to know where the farm is
 
 		boolean edge = tracker.detectRisingEdge(st, powered);
 		long now = level.getGameTime();
-		if (edge && powered && tracker.hasRecentMinecart(st, now, cfg.minecartWindowTicks)) {
+		if (!cfg.tickMode && edge && powered && tracker.hasRecentMinecart(st, now, cfg.minecartWindowTicks)) {
 			attemptDuplication(level, pos, facing, structure, st, tracker, snap, now);
 		}
 	}
@@ -64,8 +65,14 @@ public final class DuplicationEngine {
 		if (!TripwireStructureValidator.isDuplicationReady(level, structure, tracker, now, cfg.doorWindowTicks)) {
 			return;
 		}
+		FarmGate.Result gate = FarmGate.check(level, tracker, st, cfg, now);
+		if (gate != FarmGate.Result.OK) {
+			FarmGate.refused(level, st, gate, cfg, now);
+			return;
+		}
 		spawnOutput(level, hookPos, facing, snap);
 		tracker.recordDuplication(st, now);
+		if (cfg.debug) LumenTripwireDuper.LOGGER.info("[debug] farm at {} produced (minecart trigger)", st.a);
 	}
 
 	/** Spawns the configured output at the hook. Public so a future command/test can reuse it. */
@@ -106,11 +113,55 @@ public final class DuplicationEngine {
 		}
 	}
 
+	/**
+	 * Tick mode: once per tick for each dimension. Every {@code tickIntervalTicks} each registered farm that is still valid, has its chunk
+	 * loaded and passes {@link FarmGate} spawns its output {@code tickBatch} times. Validity is re-checked at most every {@code revalidateTicks}.
+	 */
+	public void tickLevel(ServerLevel level) {
+		ConfigManager.Snapshot snap = ConfigManager.get();
+		DuperConfig cfg = snap.config();
+		if (!cfg.enabled || !cfg.tickMode) {
+			return;
+		}
+		long now = level.getGameTime();
+		if (now % cfg.tickIntervalTicks != 0) {
+			return;
+		}
+		TripwireStateTracker tracker = LumenTripwireDuper.TRACKER;
+		for (TripwireStateTracker.Structure st : tracker.registered(level)) {
+			if (!level.hasChunkAt(st.a) || !level.hasChunkAt(st.b)) {
+				continue; // asleep, not broken
+			}
+			TripwireStructureValidator.Structure shape = TripwireStructureValidator.pair(level, st.a, st.facing, cfg.maxTripwireLength);
+			if (shape == null) {
+				tracker.resetStructure(level, st); // a hook or a string was broken: the farm is off until it is rebuilt and updated
+				continue;
+			}
+			if (st.validatedTick == Long.MIN_VALUE || now - st.validatedTick >= cfg.revalidateTicks) {
+				if (!TripwireStructureValidator.isValid(level, shape)) {
+					tracker.resetStructure(level, st);
+					continue;
+				}
+				st.validatedTick = now;
+			}
+			FarmGate.Result gate = FarmGate.check(level, tracker, st, cfg, now);
+			if (gate != FarmGate.Result.OK) {
+				FarmGate.refused(level, st, gate, cfg, now);
+				continue;
+			}
+			for (int i = 0; i < cfg.tickBatch; i++) {
+				spawnOutput(level, st.a, st.facing, snap);
+			}
+			tracker.recordDuplication(st, now);
+			if (cfg.debug) LumenTripwireDuper.LOGGER.info("[debug] farm at {} produced (tick mode, x{})", st.a, cfg.tickBatch);
+		}
+	}
+
 	/** Called when a minecart is inside a tripwire block. */
 	public void onMinecartInTripwire(Level level, BlockPos stringPos) {
 		ConfigManager.Snapshot snap = ConfigManager.get();
 		DuperConfig cfg = snap.config();
-		if (!cfg.enabled) {
+		if (!cfg.enabled || cfg.tickMode) {
 			return;
 		}
 		long now = level.getGameTime();
@@ -126,7 +177,9 @@ public final class DuplicationEngine {
 				continue; // already recorded this tick (several minecarts / several string blocks)
 			}
 			if (TripwireStructureValidator.isValid(level, s)) {
-				tracker.getOrCreate(level, s.key()).minecartTick = now;
+				var created = tracker.getOrCreate(level, s.key());
+				created.minecartTick = now;
+				tracker.register(created, s);
 			}
 		}
 	}

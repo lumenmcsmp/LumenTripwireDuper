@@ -40,6 +40,36 @@ public final class DuperConfig {
 	/** Upward launch speed. */
 	public double spawnUpwardSpeed = 0.15;
 
+	// ---- StringDuper-style safeguards (idea from the StringDuper mod: no code taken). Everything here is OFF by default. ----
+
+	/** Only produce while a player (not a spectator) is within this many blocks of the hook. 0 = off; StringDuper uses 64. */
+	public int activationRadius = 0;
+	/** Most farms producing at once on the whole server. 0 = unlimited; StringDuper uses 32. */
+	public int maxActiveFarms = 0;
+	/** Most farms producing at once in one dimension. 0 = unlimited; StringDuper uses 16. */
+	public int maxActiveFarmsPerLevel = 0;
+	/** A farm counts as "active" this many ticks after its last output (the limits above count active farms). */
+	public int activeWindowTicks = 200;
+	/** Two farms whose tripwire lines cross or overlap both stay disabled (StringDuper does this always). */
+	public boolean blockOverlappingFarms = false;
+	/**
+	 * Tick mode: instead of waiting for a minecart, every farm the mod has seen (a valid structure whose hooks were updated) produces
+	 * its output by itself every {@link #tickIntervalTicks}, as long as it stays valid and the limits allow it. The minecart trigger is off then.
+	 */
+	public boolean tickMode = false;
+	/** Tick mode: ticks between two outputs of one farm (20 = one second, like StringDuper). */
+	public int tickIntervalTicks = 20;
+	/** Tick mode: how many times the output is rolled each interval. */
+	public int tickBatch = 1;
+	/** Tick mode: a farm is checked again for validity at most this often (ticks); in between it is trusted. */
+	public int revalidateTicks = 200;
+	/** Log why a farm was refused or what it produced (for testing; noisy). */
+	public boolean debug = false;
+	/** Tell nearby players why a farm is refused (limit reached, overlap, nobody near). Rate limited per farm. */
+	public boolean playerMessages = true;
+	/** Ticks between two such messages for the same farm. */
+	public int messageCooldownTicks = 600;
+
 	/** How often (ticks) stale tracker entries are purged. */
 	public int cleanupIntervalTicks = 200;
 
@@ -74,6 +104,14 @@ public final class DuperConfig {
 		maxTripwireLength = Math.clamp(maxTripwireLength, 1, 41);
 		maxEntitiesPerTrigger = Math.clamp(maxEntitiesPerTrigger, 1, 1024);
 		cleanupIntervalTicks = Math.max(20, cleanupIntervalTicks);
+		activationRadius = Math.clamp(activationRadius, 0, 512);
+		maxActiveFarms = Math.max(0, maxActiveFarms);
+		maxActiveFarmsPerLevel = Math.max(0, maxActiveFarmsPerLevel);
+		activeWindowTicks = Math.clamp(activeWindowTicks, 20, 72000);
+		tickIntervalTicks = Math.clamp(tickIntervalTicks, 1, 72000);
+		tickBatch = Math.clamp(tickBatch, 1, 64);
+		revalidateTicks = Math.clamp(revalidateTicks, 1, 72000);
+		messageCooldownTicks = Math.max(20, messageCooldownTicks);
 		spawnSpeed = finite(spawnSpeed, 0.15);
 		spawnUpwardSpeed = finite(spawnUpwardSpeed, 0.15);
 		spawnForwardOffset = finite(spawnForwardOffset, 0.75);

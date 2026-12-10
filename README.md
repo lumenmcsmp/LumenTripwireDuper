@@ -21,6 +21,9 @@ Created on first launch. Apply edits with `/lumentripwireduper reload` (op level
 - `spawnForwardOffset`, `spawnYOffset`, `spawnSpeed`, `spawnUpwardSpeed`
 - `enabled`: master switch
 
+### StringDuper-style safeguards (1.4.0, all off by default)
+Same file. `activationRadius` (0 = off, 64 in StringDuper), `maxActiveFarms` and `maxActiveFarmsPerLevel` (0 = unlimited; StringDuper: 32 and 16) with `activeWindowTicks` (how long a farm counts as active after its last output), `blockOverlappingFarms` (farms whose tripwire lines cross are both refused), `debug`, `playerMessages` and `messageCooldownTicks`. **Tick mode**: `tickMode: true` makes every valid farm the mod has seen produce on its own each `tickIntervalTicks` (default 20), `tickBatch` rolls of the output each time, `revalidateTicks` between validity checks; the minecart trigger is off while it is on. Idea credit: the StringDuper mod's feature list, no code used.
+
 Server-side only: players don't need to install it. No output while the `block_drops` game rule is off.
 The output is always a new, plain item of the configured type: nothing is copied from existing stacks.
 

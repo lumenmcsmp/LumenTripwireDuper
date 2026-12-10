@@ -3,5 +3,8 @@
   "modmenu.descriptionTranslation.lumentripwireduper": "Tripwire hook duper with a configurable output. Edit config/lumentripwireduper.json and run /lumentripwireduper reload.",
   "lumentripwireduper.reload.failed": "LumenTripwireDuper: could not read the config (see log), keeping the previous settings",
   "lumentripwireduper.reload.ok": "LumenTripwireDuper config reloaded",
-  "lumentripwireduper.reload.warnings": "LumenTripwireDuper config reloaded with %1$s warning(s), see log"
+  "lumentripwireduper.reload.warnings": "LumenTripwireDuper config reloaded with %1$s warning(s), see log",
+  "lumentripwireduper.refused.limit_global": "This duper is off: the server already has the most active farms it allows.",
+  "lumentripwireduper.refused.limit_level": "This duper is off: this dimension already has the most active farms it allows.",
+  "lumentripwireduper.refused.overlap": "This duper is off: its tripwire crosses or overlaps another one."
 }
