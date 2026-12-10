@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.0
+- `directToChest`, `chestRadius`, `dropWhenChestFull`: output goes straight into a nearby chest/barrel/hopper instead of item entities.
+- Removed the `/tripwireduper` alias: the command is `/lumentripwireduper` only.
+
 ## 1.4.0
 - **StringDuper-style safeguards**, all off by default so nothing changes until you turn them on (ideas taken from the StringDuper mod's feature list; no code taken, it is All Rights Reserved):
   - `activationRadius`: only produce while a player is within N blocks of the hook (StringDuper uses 64).

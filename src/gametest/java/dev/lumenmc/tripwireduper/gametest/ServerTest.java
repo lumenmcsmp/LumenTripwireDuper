@@ -107,6 +107,35 @@ public class ServerTest implements ModInitializer {
                 "hooks stay in place");
         cart.discard();
         clear(level);
+        chestSink(level);
+    }
+
+    /** directToChest: the output goes into a chest next to the hook (no entities); a full chest drops or loses the rest as configured. */
+    private void chestSink(ServerLevel level) {
+        var cfg = ConfigManager.get().config();
+        BlockPos chestPos = HOOK_A.offset(0, 0, 2);
+        level.setBlock(chestPos, Blocks.CHEST.defaultBlockState(), 3);
+        var chest = (net.minecraft.world.Container) level.getBlockEntity(chestPos);
+        chest.clearContent();
+        cfg.directToChest = true;
+        cfg.chestRadius = 3;
+        clear(level);
+        LumenTripwireDuper.ENGINE.spawnOutput(level, HOOK_A, Direction.EAST, ConfigManager.get());
+        int inChest = 0;
+        for (int i = 0; i < chest.getContainerSize(); i++) if (chest.getItem(i).is(Items.TRIPWIRE_HOOK)) inChest += chest.getItem(i).getCount();
+        check(inChest == 1 && items(level).isEmpty(), "directToChest: 1 hook in the chest, no item entity (chest " + inChest + ", entities " + items(level).size() + ")");
+        for (int i = 0; i < chest.getContainerSize(); i++) chest.setItem(i, new net.minecraft.world.item.ItemStack(Items.STONE, 64));
+        LumenTripwireDuper.ENGINE.spawnOutput(level, HOOK_A, Direction.EAST, ConfigManager.get());
+        check(items(level).size() == 1, "full chest + dropWhenChestFull: it drops like before");
+        clear(level);
+        cfg.dropWhenChestFull = false;
+        LumenTripwireDuper.ENGINE.spawnOutput(level, HOOK_A, Direction.EAST, ConfigManager.get());
+        check(items(level).isEmpty(), "full chest + dropWhenChestFull=false: the output is lost, nothing drops");
+        cfg.dropWhenChestFull = true;
+        cfg.directToChest = false;
+        chest.clearContent();
+        level.setBlock(chestPos, Blocks.AIR.defaultBlockState(), 3);
+        clear(level);
     }
 
     private int spawned(ServerLevel level) {
@@ -128,7 +157,7 @@ public class ServerTest implements ModInitializer {
     private void edges(MinecraftServer server, ServerLevel level) throws Exception {
         CommandSourceStack op = server.createCommandSourceStack();
         CommandSourceStack nobody = FakePlayer.get(level).createCommandSourceStack();
-        for (String name : new String[]{"lumentripwireduper", "tripwireduper"}) {
+        for (String name : new String[]{"lumentripwireduper"}) {
             check(runs(server, op, name + " reload"), "op: " + name + " reload");
             check(!runs(server, nobody, name + " reload"), "non-op: " + name + " reload refused");
         }

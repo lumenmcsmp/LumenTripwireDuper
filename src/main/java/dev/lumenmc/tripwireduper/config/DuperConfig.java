@@ -63,6 +63,12 @@ public final class DuperConfig {
 	public int tickBatch = 1;
 	/** Tick mode: a farm is checked again for validity at most this often (ticks); in between it is trusted. */
 	public int revalidateTicks = 200;
+	/** Output goes straight into the closest chest/barrel/hopper within {@link #chestRadius} blocks of the hook instead of dropping as items. */
+	public boolean directToChest = false;
+	/** How far from the tripwire hook (blocks) the container may be. */
+	public int chestRadius = 3;
+	/** When that container is full or there is none: true = drop the items as before, false = they are lost (no lag from stacked items). */
+	public boolean dropWhenChestFull = true;
 	/** Log why a farm was refused or what it produced (for testing; noisy). */
 	public boolean debug = false;
 	/** Tell nearby players why a farm is refused (limit reached, overlap, nobody near). Rate limited per farm. */
@@ -108,6 +114,7 @@ public final class DuperConfig {
 		maxActiveFarms = Math.max(0, maxActiveFarms);
 		maxActiveFarmsPerLevel = Math.max(0, maxActiveFarmsPerLevel);
 		activeWindowTicks = Math.clamp(activeWindowTicks, 20, 72000);
+		chestRadius = Math.clamp(chestRadius, 1, 8);
 		tickIntervalTicks = Math.clamp(tickIntervalTicks, 1, 72000);
 		tickBatch = Math.clamp(tickBatch, 1, 64);
 		revalidateTicks = Math.clamp(revalidateTicks, 1, 72000);

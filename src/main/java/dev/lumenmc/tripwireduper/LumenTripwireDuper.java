@@ -47,10 +47,6 @@ public class LumenTripwireDuper implements ModInitializer {
 					ctx.getSource().sendSuccess(() -> Lang.msg(ctx.getSource(), problems.isEmpty() ? "lumentripwireduper.reload.ok" : "lumentripwireduper.reload.warnings", problems.size()), true);
 					return Command.SINGLE_SUCCESS;
 				})));
-			// Pre-rename command name, kept as an alias.
-			dispatcher.register(Commands.literal("tripwireduper")
-				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-				.redirect(root));
 		});
 
 		LOGGER.info("LumenTripwireDuper initialised (config: {})", ConfigManager.path());

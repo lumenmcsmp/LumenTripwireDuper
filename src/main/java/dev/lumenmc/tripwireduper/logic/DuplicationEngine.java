@@ -75,6 +75,8 @@ public final class DuplicationEngine {
 		if (cfg.debug) LumenTripwireDuper.LOGGER.info("[debug] farm at {} produced (minecart trigger)", st.a);
 	}
 
+	private final ChestSink chests = new ChestSink();
+
 	/** Spawns the configured output at the hook. Public so a future command/test can reuse it. */
 	public void spawnOutput(Level level, BlockPos hookPos, Direction facing, ConfigManager.Snapshot snap) {
 		// The output behaves like a block drop, so the block_drops game rule turns it off.
@@ -89,6 +91,7 @@ public final class DuplicationEngine {
 		double y = hookPos.getY() + cfg.spawnYOffset;
 		double z = hookPos.getZ() + 0.5 + fz * cfg.spawnForwardOffset;
 		int budget = cfg.maxEntitiesPerTrigger;
+		net.minecraft.world.Container sink = cfg.directToChest ? chests.target(level, hookPos, cfg.chestRadius) : null;
 
 		for (ConfigManager.ResolvedOutput out : outputs) {
 			if (budget <= 0) {
@@ -105,6 +108,14 @@ public final class DuplicationEngine {
 				int n = Math.min(count, stackSize);
 				count -= n;
 				budget--;
+				if (sink != null) {
+					// straight into the chest; what does not fit drops (or is lost) as configured
+					int left = ChestSink.insert(sink, new ItemStack(out.item(), n));
+					if (left <= 0 || !cfg.dropWhenChestFull) continue;
+					n = left;
+				} else if (cfg.directToChest && !cfg.dropWhenChestFull) {
+					continue;
+				}
 				ItemEntity entity = new ItemEntity(level, x, y, z, new ItemStack(out.item(), n));
 				entity.setDeltaMovement(fx * cfg.spawnSpeed, cfg.spawnUpwardSpeed, fz * cfg.spawnSpeed);
 				entity.setPickUpDelay(cfg.pickupDelayTicks);
