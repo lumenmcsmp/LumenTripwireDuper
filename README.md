@@ -24,6 +24,9 @@ Created on first launch. Apply edits with `/lumentripwireduper reload` (op level
 ### StringDuper-style safeguards (1.4.0, all off by default)
 Same file. `activationRadius` (0 = off, 64 in StringDuper), `maxActiveFarms` and `maxActiveFarmsPerLevel` (0 = unlimited; StringDuper: 32 and 16) with `activeWindowTicks` (how long a farm counts as active after its last output), `blockOverlappingFarms` (farms whose tripwire lines cross are both refused), `debug`, `playerMessages` and `messageCooldownTicks`. **Tick mode**: `tickMode: true` makes every valid farm the mod has seen produce on its own each `tickIntervalTicks` (default 20), `tickBatch` rolls of the output each time, `revalidateTicks` between validity checks; the minecart trigger is off while it is on. Idea credit: the StringDuper mod's feature list, no code used.
 
+### Menu
+`/lumentripwireduper` opens a chest window (no client mod needed): pick 1 to 64 per second, switch automatic/minecart mode, output into a chest or as items, the chest radius, reload.
+
 ### One hook per second, up to 64 (1.5.0)
 Defaults now: `tickMode: true` (every valid farm produces by itself once per second, no minecart needed) and `directToChest: true`. `/lumentripwireduper multiplier <1-64>` sets how many times the output is rolled each second (= `tickBatch`, saved to the file). `/lumentripwireduper mode tick|minecart` and `/lumentripwireduper chest on|off` switch the other two. This replaces the StringDupersReturn mod: remove its jar and use this one.
 

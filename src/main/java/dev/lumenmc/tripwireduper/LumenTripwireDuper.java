@@ -50,6 +50,8 @@ public class LumenTripwireDuper implements ModInitializer {
 		CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> {
 			var root = dispatcher.register(Commands.literal("lumentripwireduper")
 				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+				.executes(ctx -> TripwireMenu.open(ctx.getSource().getPlayerOrException()))
+				.then(Commands.literal("gui").executes(ctx -> TripwireMenu.open(ctx.getSource().getPlayerOrException())))
 				.then(Commands.literal("reload").executes(ctx -> {
 					ConfigManager.Snapshot previous = ConfigManager.get();
 					ENGINE.forgetChests();

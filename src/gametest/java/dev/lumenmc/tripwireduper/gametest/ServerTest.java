@@ -38,7 +38,6 @@ public class ServerTest implements ModInitializer {
     @Override
     public void onInitialize() {
         if (!Boolean.getBoolean("lumentripwireduper.servertest")) return;
-        ConfigManager.get().config().tickMode = false; // this test drives the farm with a minecart
         ServerTickEvents.END_SERVER_TICK.register(this::tick);
     }
 
@@ -72,6 +71,8 @@ public class ServerTest implements ModInitializer {
     }
 
     private void build(ServerLevel level) {
+        ConfigManager.get().config().tickMode = false; // this test drives the farm with a minecart
+        ConfigManager.get().config().directToChest = false;
         for (int x = 2; x <= 6; x++) level.setBlock(new BlockPos(x, -51, 4), Blocks.STONE.defaultBlockState(), 3);
         level.setBlock(HOOK_A.west(), Blocks.STONE.defaultBlockState(), 3);
         level.setBlock(HOOK_B.east(), Blocks.STONE.defaultBlockState(), 3);
@@ -109,6 +110,30 @@ public class ServerTest implements ModInitializer {
         cart.discard();
         clear(level);
         chestSink(level);
+        menu(level);
+    }
+
+    /** The settings window: clicks change and save the config, nothing can be taken out. */
+    private void menu(ServerLevel level) {
+        var gp = net.fabricmc.fabric.api.entity.FakePlayer.get(level);
+        var m = dev.lumenmc.tripwireduper.TripwireMenu.create(1, gp.getInventory(), gp);
+        var cfg = ConfigManager.get().config();
+        int batch = cfg.tickBatch, radius = cfg.chestRadius;
+        boolean tick = cfg.tickMode;
+        m.clicked(6, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, gp);
+        check(cfg.tickBatch == 64, "menu: preset 64 per second");
+        m.clicked(2, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, gp);
+        check(cfg.tickBatch == 4, "menu: preset 4 per second");
+        m.clicked(10, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, gp);
+        check(cfg.tickMode != tick, "menu: mode toggles");
+        m.clicked(14, 0, net.minecraft.world.inventory.ContainerInput.PICKUP, gp);
+        check(cfg.chestRadius == radius - 1, "menu: radius down");
+        m.clicked(3, 0, net.minecraft.world.inventory.ContainerInput.QUICK_MOVE, gp);
+        check(cfg.tickBatch == 4, "menu: shift click does nothing");
+        check(m.getCarried().isEmpty() && gp.getInventory().isEmpty(), "menu: nothing can be taken out");
+        cfg.tickBatch = batch;
+        cfg.tickMode = tick;
+        cfg.chestRadius = radius;
     }
 
     /** directToChest: the output goes into a chest next to the hook (no entities); a full chest drops or loses the rest as configured. */

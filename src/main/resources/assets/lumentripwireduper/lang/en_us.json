@@ -13,5 +13,18 @@
   "lumentripwireduper.mode.tick": "Farms now produce by themselves, once per second.",
   "lumentripwireduper.mode.minecart": "Farms now need a minecart to produce.",
   "lumentripwireduper.chest.on": "Output goes straight into a nearby chest.",
-  "lumentripwireduper.chest.off": "Output drops as items again."
+  "lumentripwireduper.chest.off": "Output drops as items again.",
+  "lumentripwireduper.menu.title": "Tripwire duper",
+  "lumentripwireduper.menu.times": "%s per second",
+  "lumentripwireduper.menu.times_hint": "Click to set",
+  "lumentripwireduper.menu.mode_tick": "Mode: automatic (every second)",
+  "lumentripwireduper.menu.mode_minecart": "Mode: needs a minecart",
+  "lumentripwireduper.menu.click_toggle": "Click to change",
+  "lumentripwireduper.menu.chest_on": "Output: into a nearby chest",
+  "lumentripwireduper.menu.chest_off": "Output: drops as items",
+  "lumentripwireduper.menu.radius_down": "Chest radius -1",
+  "lumentripwireduper.menu.radius_up": "Chest radius +1",
+  "lumentripwireduper.menu.radius": "Chest within %s blocks of the hook",
+  "lumentripwireduper.menu.summary": "%s output(s) per second per farm",
+  "lumentripwireduper.menu.reload": "Reload the config file"
 }

@@ -13,5 +13,18 @@
   "lumentripwireduper.mode.tick": "Las granjas ahora producen solas, una vez por segundo.",
   "lumentripwireduper.mode.minecart": "Las granjas ahora necesitan un minecart para producir.",
   "lumentripwireduper.chest.on": "La salida va directo a un cofre cercano.",
-  "lumentripwireduper.chest.off": "La salida vuelve a caer como items."
+  "lumentripwireduper.chest.off": "La salida vuelve a caer como items.",
+  "lumentripwireduper.menu.title": "Tripwire duper",
+  "lumentripwireduper.menu.times": "%s por segundo",
+  "lumentripwireduper.menu.times_hint": "Click para elegir",
+  "lumentripwireduper.menu.mode_tick": "Modo: automático (cada segundo)",
+  "lumentripwireduper.menu.mode_minecart": "Modo: necesita un minecart",
+  "lumentripwireduper.menu.click_toggle": "Click para cambiar",
+  "lumentripwireduper.menu.chest_on": "Salida: a un cofre cercano",
+  "lumentripwireduper.menu.chest_off": "Salida: cae como items",
+  "lumentripwireduper.menu.radius_down": "Radio del cofre -1",
+  "lumentripwireduper.menu.radius_up": "Radio del cofre +1",
+  "lumentripwireduper.menu.radius": "Cofre a %s bloques del hook",
+  "lumentripwireduper.menu.summary": "%s salida(s) por segundo por granja",
+  "lumentripwireduper.menu.reload": "Recargar el archivo de config"
 }
