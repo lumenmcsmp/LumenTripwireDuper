@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Chest sink only uses chests, barrels and hoppers (no furnaces, dispensers, etc.).
+
 ## 1.5.0
 - Chest window: `/lumentripwireduper` (multiplier presets, mode, chest, radius, reload).
 - Defaults: tickMode and directToChest on (1 output per second). New commands `multiplier <1-64>`, `mode tick|minecart`, `chest on|off` (saved to the config).

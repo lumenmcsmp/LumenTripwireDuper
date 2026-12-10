@@ -5,7 +5,9 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BarrelBlock;
 import net.minecraft.world.level.block.ChestBlock;
+import net.minecraft.world.level.block.HopperBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -14,7 +16,7 @@ import java.util.Map;
 
 /**
  * Puts a farm's output straight into a container near its tripwire hook instead of spawning item entities. No entities means no lag,
- * and nothing to collect. The container is the closest chest, barrel, hopper or similar within {@code radius} blocks of the hook.
+ * and nothing to collect. The container is the closest chest (also trapped), barrel or hopper within {@code radius} blocks of the hook.
  */
 public final class ChestSink {
     private static final int MISS_TICKS = 100;
@@ -33,6 +35,7 @@ public final class ChestSink {
         if (!level.hasChunkAt(pos)) return null;
         BlockState s = level.getBlockState(pos);
         if (s.getBlock() instanceof ChestBlock cb) return ChestBlock.getContainer(cb, s, level, pos, true);
+        if (!(s.getBlock() instanceof BarrelBlock) && !(s.getBlock() instanceof HopperBlock)) return null;
         BlockEntity be = level.getBlockEntity(pos);
         return be instanceof Container c ? c : null;
     }
