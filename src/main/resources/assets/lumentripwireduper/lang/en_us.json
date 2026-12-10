@@ -6,5 +6,12 @@
   "lumentripwireduper.reload.warnings": "LumenTripwireDuper config reloaded with %1$s warning(s), see log",
   "lumentripwireduper.refused.limit_global": "This duper is off: the server already has the most active farms it allows.",
   "lumentripwireduper.refused.limit_level": "This duper is off: this dimension already has the most active farms it allows.",
-  "lumentripwireduper.refused.overlap": "This duper is off: its tripwire crosses or overlaps another one."
+  "lumentripwireduper.refused.overlap": "This duper is off: its tripwire crosses or overlaps another one.",
+  "lumentripwireduper.multiplier.show": "Every farm produces its output %s time(s) per second.",
+  "lumentripwireduper.multiplier.set": "Every farm now produces %s time(s) per second (1-64).",
+  "lumentripwireduper.save.failed": "Changed in memory but the config file could not be written (see log).",
+  "lumentripwireduper.mode.tick": "Farms now produce by themselves, once per second.",
+  "lumentripwireduper.mode.minecart": "Farms now need a minecart to produce.",
+  "lumentripwireduper.chest.on": "Output goes straight into a nearby chest.",
+  "lumentripwireduper.chest.off": "Output drops as items again."
 }

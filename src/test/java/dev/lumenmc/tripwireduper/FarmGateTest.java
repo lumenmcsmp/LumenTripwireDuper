@@ -16,10 +16,12 @@ class FarmGateTest {
     }
 
     @Test
-    void defaultsChangeNothing() {
+    void defaultsDoNotLimitFarms() {
         DuperConfig c = cfg();
         assertEquals(Result.OK, FarmGate.decide(c, false, false, 999, 999, true));
-        assertFalse(c.tickMode);
+        assertTrue(c.tickMode, "one output per second by default");
+        assertEquals(1, c.tickBatch);
+        assertEquals(20, c.tickIntervalTicks);
     }
 
     @Test

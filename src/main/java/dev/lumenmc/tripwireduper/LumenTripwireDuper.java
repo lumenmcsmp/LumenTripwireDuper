@@ -19,6 +19,20 @@ public class LumenTripwireDuper implements ModInitializer {
 	public static final TripwireStateTracker TRACKER = new TripwireStateTracker();
 	public static final DuplicationEngine ENGINE = new DuplicationEngine();
 
+	private static int mode(net.minecraft.commands.CommandSourceStack src, boolean tick) {
+		ConfigManager.get().config().tickMode = tick;
+		ConfigManager.save();
+		src.sendSuccess(() -> Lang.msg(src, tick ? "lumentripwireduper.mode.tick" : "lumentripwireduper.mode.minecart"), true);
+		return Command.SINGLE_SUCCESS;
+	}
+
+	private static int chest(net.minecraft.commands.CommandSourceStack src, boolean on) {
+		ConfigManager.get().config().directToChest = on;
+		ConfigManager.save();
+		src.sendSuccess(() -> Lang.msg(src, on ? "lumentripwireduper.chest.on" : "lumentripwireduper.chest.off"), true);
+		return Command.SINGLE_SUCCESS;
+	}
+
 	@Override
 	public void onInitialize() {
 		ConfigManager.logProblems(ConfigManager.load());
@@ -38,6 +52,7 @@ public class LumenTripwireDuper implements ModInitializer {
 				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 				.then(Commands.literal("reload").executes(ctx -> {
 					ConfigManager.Snapshot previous = ConfigManager.get();
+					ENGINE.forgetChests();
 					List<String> problems = ConfigManager.load();
 					ConfigManager.logProblems(problems);
 					if (ConfigManager.get() == previous) {
@@ -46,7 +61,26 @@ public class LumenTripwireDuper implements ModInitializer {
 					}
 					ctx.getSource().sendSuccess(() -> Lang.msg(ctx.getSource(), problems.isEmpty() ? "lumentripwireduper.reload.ok" : "lumentripwireduper.reload.warnings", problems.size()), true);
 					return Command.SINGLE_SUCCESS;
-				})));
+				}))
+				.then(Commands.literal("multiplier")
+					.executes(ctx -> {
+						ctx.getSource().sendSuccess(() -> Lang.msg(ctx.getSource(), "lumentripwireduper.multiplier.show", ConfigManager.get().config().tickBatch), false);
+						return Command.SINGLE_SUCCESS;
+					})
+					.then(Commands.argument("times", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 64)).executes(ctx -> {
+						int n = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "times");
+						ConfigManager.get().config().tickBatch = n;
+						boolean saved = ConfigManager.save();
+						ctx.getSource().sendSuccess(() -> Lang.msg(ctx.getSource(), "lumentripwireduper.multiplier.set", n), true);
+						if (!saved) ctx.getSource().sendFailure(Lang.msg(ctx.getSource(), "lumentripwireduper.save.failed"));
+						return Command.SINGLE_SUCCESS;
+					})))
+				.then(Commands.literal("mode")
+					.then(Commands.literal("tick").executes(ctx -> mode(ctx.getSource(), true)))
+					.then(Commands.literal("minecart").executes(ctx -> mode(ctx.getSource(), false))))
+				.then(Commands.literal("chest")
+					.then(Commands.literal("on").executes(ctx -> chest(ctx.getSource(), true)))
+					.then(Commands.literal("off").executes(ctx -> chest(ctx.getSource(), false)))));
 		});
 
 		LOGGER.info("LumenTripwireDuper initialised (config: {})", ConfigManager.path());

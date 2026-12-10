@@ -1,6 +1,7 @@
 # Changelog
 
 ## 1.5.0
+- Defaults: tickMode and directToChest on (1 output per second). New commands `multiplier <1-64>`, `mode tick|minecart`, `chest on|off` (saved to the config).
 - `directToChest`, `chestRadius`, `dropWhenChestFull`: output goes straight into a nearby chest/barrel/hopper instead of item entities.
 - Removed the `/tripwireduper` alias: the command is `/lumentripwireduper` only.
 

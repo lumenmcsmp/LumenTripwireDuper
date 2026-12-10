@@ -66,6 +66,14 @@ public final class ConfigManager {
 		return problems;
 	}
 
+	/** Writes the settings in use back to the file (after a command changed one). Returns false if it could not be written. */
+	public static boolean save() {
+		List<String> problems = new ArrayList<>();
+		write(current.config(), problems);
+		logProblems(problems);
+		return problems.isEmpty();
+	}
+
 	private static void write(DuperConfig cfg, List<String> problems) {
 		try {
 			Files.createDirectories(path().getParent());

@@ -6,5 +6,12 @@
   "lumentripwireduper.reload.warnings": "Configuración de LumenTripwireDuper recargada con %1$s advertencia(s), mirá el log",
   "lumentripwireduper.refused.limit_global": "Este duper está apagado: el servidor ya tiene el máximo de granjas activas que permite.",
   "lumentripwireduper.refused.limit_level": "Este duper está apagado: esta dimensión ya tiene el máximo de granjas activas que permite.",
-  "lumentripwireduper.refused.overlap": "Este duper está apagado: su tripwire se cruza o se superpone con otro."
+  "lumentripwireduper.refused.overlap": "Este duper está apagado: su tripwire se cruza o se superpone con otro.",
+  "lumentripwireduper.multiplier.show": "Cada granja produce su salida %s vez/veces por segundo.",
+  "lumentripwireduper.multiplier.set": "Cada granja ahora produce %s vez/veces por segundo (1-64).",
+  "lumentripwireduper.save.failed": "Cambiado en memoria pero no se pudo escribir el archivo (ver log).",
+  "lumentripwireduper.mode.tick": "Las granjas ahora producen solas, una vez por segundo.",
+  "lumentripwireduper.mode.minecart": "Las granjas ahora necesitan un minecart para producir.",
+  "lumentripwireduper.chest.on": "La salida va directo a un cofre cercano.",
+  "lumentripwireduper.chest.off": "La salida vuelve a caer como items."
 }

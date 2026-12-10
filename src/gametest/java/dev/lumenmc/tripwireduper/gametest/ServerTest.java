@@ -38,6 +38,7 @@ public class ServerTest implements ModInitializer {
     @Override
     public void onInitialize() {
         if (!Boolean.getBoolean("lumentripwireduper.servertest")) return;
+        ConfigManager.get().config().tickMode = false; // this test drives the farm with a minecart
         ServerTickEvents.END_SERVER_TICK.register(this::tick);
     }
 
@@ -119,6 +120,7 @@ public class ServerTest implements ModInitializer {
         chest.clearContent();
         cfg.directToChest = true;
         cfg.chestRadius = 3;
+        LumenTripwireDuper.ENGINE.forgetChests();
         clear(level);
         LumenTripwireDuper.ENGINE.spawnOutput(level, HOOK_A, Direction.EAST, ConfigManager.get());
         int inChest = 0;

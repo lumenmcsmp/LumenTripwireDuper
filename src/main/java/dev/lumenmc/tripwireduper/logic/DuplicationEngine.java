@@ -77,6 +77,11 @@ public final class DuplicationEngine {
 
 	private final ChestSink chests = new ChestSink();
 
+	/** Forgets which chest each hook uses (after a config reload or in tests). */
+	public void forgetChests() {
+		chests.forget();
+	}
+
 	/** Spawns the configured output at the hook. Public so a future command/test can reuse it. */
 	public void spawnOutput(Level level, BlockPos hookPos, Direction facing, ConfigManager.Snapshot snap) {
 		// The output behaves like a block drop, so the block_drops game rule turns it off.

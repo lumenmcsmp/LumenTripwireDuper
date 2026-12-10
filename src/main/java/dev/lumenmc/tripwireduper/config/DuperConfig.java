@@ -56,7 +56,7 @@ public final class DuperConfig {
 	 * Tick mode: instead of waiting for a minecart, every farm the mod has seen (a valid structure whose hooks were updated) produces
 	 * its output by itself every {@link #tickIntervalTicks}, as long as it stays valid and the limits allow it. The minecart trigger is off then.
 	 */
-	public boolean tickMode = false;
+	public boolean tickMode = true;
 	/** Tick mode: ticks between two outputs of one farm (20 = one second, like StringDuper). */
 	public int tickIntervalTicks = 20;
 	/** Tick mode: how many times the output is rolled each interval. */
@@ -64,7 +64,7 @@ public final class DuperConfig {
 	/** Tick mode: a farm is checked again for validity at most this often (ticks); in between it is trusted. */
 	public int revalidateTicks = 200;
 	/** Output goes straight into the closest chest/barrel/hopper within {@link #chestRadius} blocks of the hook instead of dropping as items. */
-	public boolean directToChest = false;
+	public boolean directToChest = true;
 	/** How far from the tripwire hook (blocks) the container may be. */
 	public int chestRadius = 3;
 	/** When that container is full or there is none: true = drop the items as before, false = they are lost (no lag from stacked items). */
