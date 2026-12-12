@@ -48,7 +48,7 @@ public class LumenTripwireDuper implements ModInitializer {
 		ServerLifecycleEvents.SERVER_STOPPED.register(server -> TRACKER.clear());
 
 		CommandRegistrationCallback.EVENT.register((dispatcher, context, environment) -> {
-			var root = dispatcher.register(Commands.literal("lumentripwireduper")
+			var root = dispatcher.register(Commands.literal("lumen").then(Commands.literal("tripwire")
 				.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
 				.executes(ctx -> TripwireMenu.open(ctx.getSource().getPlayerOrException()))
 				.then(Commands.literal("gui").executes(ctx -> TripwireMenu.open(ctx.getSource().getPlayerOrException())))
@@ -82,7 +82,7 @@ public class LumenTripwireDuper implements ModInitializer {
 					.then(Commands.literal("minecart").executes(ctx -> mode(ctx.getSource(), false))))
 				.then(Commands.literal("chest")
 					.then(Commands.literal("on").executes(ctx -> chest(ctx.getSource(), true)))
-					.then(Commands.literal("off").executes(ctx -> chest(ctx.getSource(), false)))));
+					.then(Commands.literal("off").executes(ctx -> chest(ctx.getSource(), false))))));
 		});
 
 		LOGGER.info("LumenTripwireDuper initialised (config: {})", ConfigManager.path());

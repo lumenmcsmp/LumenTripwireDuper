@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.7.0
+- Commands: everything the mod offers now hangs from the single `/lumen` root (see the table in LumenMC `docs/COMANDOS.md`). The old `/lumen*` roots are gone, with no aliases.
+
 ## 1.6.0
 - Chest sink only uses chests, barrels and hoppers (no furnaces, dispensers, etc.).
 

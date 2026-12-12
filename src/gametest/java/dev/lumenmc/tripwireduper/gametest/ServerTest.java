@@ -196,12 +196,12 @@ public class ServerTest implements ModInitializer {
 
         Path config = FabricLoader.getInstance().getConfigDir().resolve("lumentripwireduper.json");
         Files.writeString(config, "{\"enabled\":");
-        check(!runs(server, op, "lumentripwireduper reload"), "broken config: reload reports failure");
+        check(!runs(server, op, "lumen tripwire reload"), "broken config: reload reports failure");
         check(Files.readString(config).equals("{\"enabled\":"), "broken config left untouched");
         check(spawned(level) == 1, "broken config: previous settings kept");
 
         Files.writeString(config, "{\"outputs\":[{\"item\":\"minecraft:string\",\"minCount\":0,\"maxCount\":2147483647}]}");
-        check(runs(server, op, "lumentripwireduper reload"), "huge count config loads");
+        check(runs(server, op, "lumen tripwire reload"), "huge count config loads");
         try {
             int n = spawned(level);
             check(n <= 32, "huge count stays within maxEntitiesPerTrigger (got " + n + ")");

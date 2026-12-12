@@ -1,6 +1,6 @@
 {
   "modmenu.nameTranslation.lumentripwireduper": "Lumen Tripwire Duper",
-  "modmenu.descriptionTranslation.lumentripwireduper": "Tripwire hook duper with a configurable output. Edit config/lumentripwireduper.json and run /lumentripwireduper reload.",
+  "modmenu.descriptionTranslation.lumentripwireduper": "Tripwire hook duper with a configurable output. Edit config/lumentripwireduper.json and run /lumen tripwire reload.",
   "lumentripwireduper.reload.failed": "LumenTripwireDuper: could not read the config (see log), keeping the previous settings",
   "lumentripwireduper.reload.ok": "LumenTripwireDuper config reloaded",
   "lumentripwireduper.reload.warnings": "LumenTripwireDuper config reloaded with %1$s warning(s), see log",
